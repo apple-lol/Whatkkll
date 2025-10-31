@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You've Cast a Spell on Me 🎃</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Creepster&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a0a2e 50%, #2d1b3d 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .bat {
+            position: fixed;
+            font-size: 24px;
+            animation: flyBat 15s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes flyBat {
+            0% { transform: translateX(-100px) translateY(0); }
+            50% { transform: translateX(calc(100vw + 100px)) translateY(-50px); }
+            100% { transform: translateX(-100px) translateY(0); }
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        .love-potion {
+            position: fixed;
+            background: rgba(255, 0, 255, 0.2);
+            border: 2px solid #ff69b4;
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #ffb3e6;
+            animation: popIn 0.5s ease-out, fadeOut 4s ease-out forwards;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            z-index: 200;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            0%, 70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            color: #ff8c42;
+            text-shadow: 0 0 20px rgba(255, 140, 66, 0.8), 0 0 40px rgba(255, 140, 66, 0.4);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 140, 66, 0.8); }
+            50% { text-shadow: 0 0 40px rgba(255, 140, 66, 1), 0 0 60px rgba(255, 140, 66, 0.6); }
+        }
+
+        .hero p {
+            font-size: 2rem;
+            color: #d4a5ff;
+            margin-bottom: 40px;
+        }
+
+        .btn-dare {
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-family: 'Caveat', cursive;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-dare:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        .pumpkin {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            animation: bounce 2s ease-in-out infinite;
+            margin: 30px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pumpkin:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .middle-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .love-quote {
+            font-size: 2.5rem;
+            color: #ffb3e6;
+            margin: 40px 0;
+            text-shadow: 0 0 10px rgba(255, 179, 230, 0.5);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .love-quote:hover {
+            transform: scale(1.05);
+            color: #ff69b4;
+        }
+
+        .thai-note {
+            font-size: 1.8rem;
+            color: #d4a5ff;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 165, 255, 0.1);
+            border-radius: 15px;
+            border: 2px dashed #d4a5ff;
+        }
+
+        .ghost {
+            font-size: 60px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .candle {
+            font-size: 40px;
+            display: inline-block;
+            animation: flicker 1.5s ease-in-out infinite;
+            margin: 0 15px;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 50px;
+        }
+
+        .footer h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            font-size: 1.5rem;
+            color: #ffb3e6;
+            margin: 10px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2d1b3d, #1a0a2e);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            border: 3px solid #ff69b4;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.5);
+            animation: modalPop 0.5s ease-out;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 30px;
+        }
+
+        .modal-content p {
+            font-size: 1.8rem;
+            color: #ffb3e6;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .close-modal {
+            background: #ff6b35;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-family: 'Caveat', cursive;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #ff8c42;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.3rem; }
+            .love-quote { font-size: 1.8rem; }
+            .thai-note { font-size: 1.3rem; }
+            .pumpkin { font-size: 60px; }
+            .ghost { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>You've cast a spell on me, Senior 🎃</h1>
+            <p>Trick or treat... or maybe just your heart?</p>
+            
+            <div class="candle">🕯️</div>
+            <span class="pumpkin" id="pumpkin">🎃</span>
+            <div class="candle">🕯️</div>
+            
+            <div style="margin-top: 40px;">
+                <button class="btn-dare" id="dareBtn">Dare to click? 💕</button>
+            </div>
+        </div>
+
+        <div class="middle-section">
+            <div class="love-quote">"Maybe it's magic, or maybe it's just you."</div>
+            
+            <div class="ghost" id="ghost1">👻</div>
+            <div class="ghost" id="ghost2">👻</div>
+            
+            <div class="love-quote">"Every time you smile, my heart skips a boo 👻💓"</div>
+            
+            <div class="thai-note">
+                "ไม่รู้ว่าคาถาไหนทำให้เราชอบพี่ได้ขนาดนี้..."
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Happy Halloween, my favorite ghostly crush 💀❤️</h2>
+            <p style="font-size: 1.2rem; margin-top: 20px;">P.S. If you're reading this… you've already stolen my heart.</p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>✨ Love Confession ✨</h2>
+            <p>I know this might seem a little spooky... but my feelings for you are very real. 💕</p>
+            <p>You make every day feel like magic, and I couldn't let this Halloween pass without telling you.</p>
+            <p>Would you like to hug or kiss me? 🎃👻</p>
+            <p style="font-size: 3rem; margin: 20px 0;">💖</p>
+            <button class="close-modal" id="closeModal">You've made my night! 🌙</button>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create bats
+        for (let i = 0; i < 5; i++) {
+            const bat = document.createElement('div');
+            bat.className = 'bat';
+            bat.textContent = '🦇';
+            bat.style.top = Math.random() * 50 + '%';
+            bat.style.animationDelay = Math.random() * 5 + 's';
+            bat.style.animationDuration = (10 + Math.random() * 10) + 's';
+            document.body.appendChild(bat);
+        }
+
+        // Floating hearts on hover
+        document.querySelectorAll('.love-quote, .thai-note, .ghost').forEach(el => {
+            el.addEventListener('mouseenter', function(e) {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'floating-heart';
+                        heart.textContent = ['💕', '💖', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+                        heart.style.left = e.pageX + (Math.random() * 100 - 50) + 'px';
+                        heart.style.top = e.pageY + 'px';
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 3000);
+                    }, i * 100);
+                }
+            });
+        });
+
+        // Pumpkin click
+        const pumpkin = document.getElementById('pumpkin');
+        pumpkin.addEventListener('click', function() {
+            const speech = document.createElement('div');
+            speech.className = 'love-potion';
+            speech.textContent = '🎃 Boo! I like you. 💕';
+            speech.style.left = '50%';
+            speech.style.top = '30%';
+            speech.style.transform = 'translateX(-50%)';
+            document.body.appendChild(speech);
+            setTimeout(() => speech.remove(), 4000);
+        });
+
+        // Ghost clicks
+        document.querySelectorAll('.ghost').forEach((ghost, index) => {
+            ghost.addEventListener('click', function() {
+                ghost.textContent = ['😊👻', '😍👻', '💕👻'][Math.floor(Math.random() * 3)];
+                setTimeout(() => ghost.textContent = '👻', 2000);
+            });
+        });
+
+        // Love potion messages
+        const potionMessages = [
+            "You're my sweetest spell. ✨",
+            "Let's haunt the world together. 🌍👻",
+            "You're spook-tacular! 🎃",
+            "My heart goes boom for you! 💥💕"
+        ];
+
+        setInterval(() => {
+            const potion = document.createElement('div');
+            potion.className = 'love-potion';
+            potion.textContent = potionMessages[Math.floor(Math.random() * potionMessages.length)];
+            potion.style.left = Math.random() * 80 + 10 + '%';
+            potion.style.top = Math.random() * 80 + 10 + '%';
+            document.body.appendChild(potion);
+            setTimeout(() => potion.remove(), 4000);
+        }, 8000);
+
+        // Modal
+        const modal = document.getElementById('modal');
+        const dareBtn = document.getElementById('dareBtn');
+        const closeModal = document.getElementById('closeModal');
+
+        dareBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
